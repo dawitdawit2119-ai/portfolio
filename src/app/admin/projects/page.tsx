@@ -11,6 +11,7 @@ interface Project {
   techStack: string[];
   liveUrl?: string | null;
   githubUrl?: string | null;
+  image?: string | null;
   featured: boolean;
   order: number;
 }
@@ -21,6 +22,7 @@ const empty: Omit<Project, "id"> = {
   techStack: [],
   liveUrl: "",
   githubUrl: "",
+  image: "",
   featured: false,
   order: 0,
 };
@@ -54,6 +56,7 @@ export default function ProjectsAdmin() {
       techStack: p.techStack,
       liveUrl: p.liveUrl || "",
       githubUrl: p.githubUrl || "",
+      image: p.image || "",
       featured: p.featured,
       order: p.order,
     });
@@ -74,7 +77,7 @@ export default function ProjectsAdmin() {
   };
 
   const save = async () => {
-    const body = { ...form, liveUrl: form.liveUrl || null, githubUrl: form.githubUrl || null };
+    const body = { ...form, liveUrl: form.liveUrl || null, githubUrl: form.githubUrl || null, image: form.image || null };
     if (editing) {
       await fetch(`/api/projects/${editing.id}`, {
         method: "PUT",
@@ -174,6 +177,24 @@ export default function ProjectsAdmin() {
                   placeholder="https://github.com/..."
                   className="w-full px-3 py-2 bg-background border border-border rounded-lg focus:outline-none focus:border-primary"
                 />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-1">
+                  Image URL
+                </label>
+                <input
+                  value={form.image || ""}
+                  onChange={(e) =>
+                    setForm({ ...form, image: e.target.value })
+                  }
+                  placeholder="https://... (screenshot or preview image URL)"
+                  className="w-full px-3 py-2 bg-background border border-border rounded-lg focus:outline-none focus:border-primary"
+                />
+                {form.image && (
+                  <div className="mt-2 relative w-48 h-28 rounded-lg overflow-hidden bg-muted">
+                    <img src={form.image} alt="Preview" className="w-full h-full object-cover" />
+                  </div>
+                )}
               </div>
               <div className="md:col-span-2">
                 <label className="block text-sm font-medium mb-1">
